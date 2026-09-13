@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flow Diagram Design"
+  short_description: "Design and review flow-oriented diagrams"
+  default_prompt: "Use $flow-diagram-design to design or review this flow-oriented diagram."
