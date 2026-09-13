@@ -1,0 +1,4 @@
+interface:
+  display_name: "CV Writing Assistant"
+  short_description: "Write and tailor evidence-based English CVs"
+  default_prompt: "Use $cv-writing-assistant to turn my experience into specific, credible, and measurable English CV bullets."

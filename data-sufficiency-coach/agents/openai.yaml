@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Sufficiency Coach"
+  short_description: "Solve and explain Data Sufficiency questions"
+  default_prompt: "Use $data-sufficiency-coach to solve this question and explain whether each statement is sufficient."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Consulting Solution"
+  short_description: "Structured consulting problem solving"
+  default_prompt: "Use $consulting-solution to structure this problem, prioritize the analysis, and recommend practical next steps."

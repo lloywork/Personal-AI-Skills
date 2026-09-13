@@ -1,0 +1,4 @@
+interface:
+  display_name: "SJT Answer Coach"
+  short_description: "Answer SJTs without a key and coach results"
+  default_prompt: "Use $sjt-answer-coach to answer these SJT questions from scenario evidence or review my results and explain how to improve."
