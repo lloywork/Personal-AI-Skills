@@ -1,209 +1,235 @@
 ---
 name: consulting-report
 description: >-
-  Draft, structure, edit, and review consulting-style analytical reports,
-  recommendation reports, executive memos, and project progress reports as
-  Markdown (.md) files. Use to turn evidence and analysis into a standalone,
-  decision-ready written document. Not for slide planning, primary problem
-  solving alone, or producing Word, PDF, or presentation files.
+  Draft, structure, rewrite, and review consulting-style analytical reports,
+  recommendation reports, executive memos, and project progress reports. Create
+  new report artifacts as Markdown (.md); review existing reports from any file
+  format. Use for evidence-backed, decision-ready written synthesis. Not for
+  generic file review, primary problem solving alone, slide planning, or creating
+  Word, PDF, or presentation deliverables.
 ---
 
 # Consulting Report
 
-Turn analysis into a report that readers can understand, verify, and use to
-decide or act without a presenter. Deliver report artifacts only as `.md` files.
-Preserve the user's requested language, terminology, scope, audience, and length;
-the English language of these instructions does not set the report language.
+Turn evidence and analysis into a report that readers can understand, verify,
+and use without a presenter. Preserve the user's language, terminology, scope,
+audience, length, structure, and review criteria unless they ask for changes.
+The user's direct request takes precedence over this skill's writing and workflow
+defaults. It does not override evidence integrity, safety, permissions, or system
+constraints.
 
-## Select the deliverable
+Throughout this skill, **material** means capable of changing a conclusion,
+recommendation, required scope, risk, cost, timing, or level of confidence.
+
+## Resolve the mode and artifact contract
 
 Choose the smallest mode that satisfies the request:
 
-Resolve the target artifact before drafting. When the user identifies an existing
-report for improvement, inspect and revise that file rather than creating a
-parallel report. Use referenced task history to recover the intended artifact
-and accepted constraints when available. If several files remain equally
-plausible, clarify the target; do not ask again when the context resolves it.
-
-- **Outline:** Produce an annotated structure with section messages, supporting
-  evidence, proposed exhibits, and material gaps. Do not substitute an outline
-  when the user requested a complete report.
-- **Draft or rewrite:** Produce the complete requested report or section from
+- **Outline:** Produce an annotated structure with section messages, evidence,
+  proposed exhibits, and material gaps. Do not substitute it for a requested
+  complete report.
+- **Draft or rewrite:** Produce the complete report or requested section from
   the available evidence. Preserve supplied conclusions only to the extent the
-  evidence supports them; flag substantive changes to the user's position.
+  evidence supports them and disclose material changes to the user's position.
 - **Executive memo:** Compress the decision, recommendation or options, reasons,
-  trade-offs, and requested action into a short standalone document.
-- **Progress report:** Explain delivery status, emerging findings, issues,
-  decisions needed, and next work relative to the agreed plan.
-- **Review:** Prioritize weaknesses in reasoning, evidence, completeness, and
-  usability; identify their locations and propose specific corrections. If only
-  review was requested, produce a review `.md` without overwriting the source.
+  trade-offs, uncertainty, and requested action into a short standalone document.
+- **Progress report:** Explain status, emerging findings, deviations, issues,
+  decisions needed, and next work relative to an agreed baseline and period.
+- **Review:** Assess an existing report without rewriting it unless requested.
+  Read [Review rubric](references/review-rubric.md) and follow its verdict,
+  severity, locator, and finding schema.
+
+Inputs are format-agnostic. In Review mode, accept any user-supplied file format;
+do not reject a report because of its extension. Use the available file-specific
+inspection capability, including visual inspection where layout carries meaning.
+If a file is encrypted, damaged, inaccessible, or only partly extractable, inspect
+what is available and state the limitation instead of reconstructing missing
+content. The report-review purpose, not the extension, determines whether this
+skill applies; generic code, data, or file review belongs elsewhere.
+
+A newly created report artifact under this skill is UTF-8 Markdown (`.md`). A
+rewrite into a new report artifact is also `.md`. Review findings are returned in
+chat by default and do not require a separate file. If the user explicitly asks
+to edit an existing non-Markdown file in place, save a review as a file, or create
+another output format, honor that request through the appropriate format-specific
+capability. Do not convert or overwrite a review target unless the user asks.
+
+Resolve the target before drafting or editing. When the user identifies an
+existing report, inspect that file rather than creating a parallel artifact. Use
+available task history to recover the intended target and accepted constraints.
+If several files remain equally plausible and choosing one would change the
+result, clarify the target.
 
 Read [Report structures](references/report-structures.md) when planning a full
-report, memo, progress report, or a report whose genre is unclear.
+report, memo, progress report, proposal, or a report whose genre or architecture
+is unresolved. Identify proposals and procurement submissions before adapting
+them: qualifications, prices, and future-tense methods are not completed findings.
+Preserve the proposal genre only when the user requests it.
 
-Identify proposals and procurement submissions before adapting reference files.
-Their qualifications, pricing, and future-tense methods are not completed
-findings. If the user explicitly requests a proposal, preserve that genre and
-use the proposal guidance in the reference; do not force a findings report.
-
-## Frame and organize the report
+## Frame the assignment and sources
 
 Infer the audience, decision or purpose, scope, reporting period, evidence base,
-and constraints from the brief. Ask only when missing information would
-materially change the deliverable and cannot reasonably be inferred. Otherwise
-proceed with explicit material assumptions.
+and constraints from the brief. Ask only when missing information would cause a
+materially different deliverable and cannot reasonably be inferred. Otherwise
+proceed and state assumptions that are material to interpretation.
 
-Inventory the source material and distinguish its role: primary evidence,
-analysis, third-party claims, contractual requirements, or style reference.
-Inspect the relevant content, not just filenames or extracted headings. Keep
-source locations so consequential claims can be traced back to their origin.
+Inventory source material by role: primary evidence, analysis, third-party claim,
+contractual requirement, or style reference. Inspect the relevant content, not
+only filenames, extracted headings, or search snippets. Preserve source locators
+so consequential claims can be traced to a page, section, slide, sheet/cell,
+record, timestamp, URL, or other format-appropriate location.
 
-When adapting slides, notes, or workstream lists, rebuild the report's argument
-instead of expanding each source item into a section. Separate material needed
-to decide from material needed to learn or execute. Keep decisive evidence and
-caveats in the body; place detailed primers, work packages, test cases, and
-tracking templates in appendices when useful. For mixed audiences, give a brief
-reading route and define essential concepts where they first affect the argument.
+Rebuild the argument when converting slides, notes, workstream lists, or source
+documents; do not expand each input item into a report section. Keep evidence and
+caveats needed to judge the answer in the body. Move detail to an appendix only
+when it is needed for verification or execution but would interrupt the main
+decision path, and point to it from the body.
 
-For substantial restructuring, conversion from slides or notes, explicit style
-references, or feedback about disconnected prose, read
-[Narrative and revision](references/narrative-and-revision.md).
+Read [Narrative and revision](references/narrative-and-revision.md) when any of
+these conditions applies:
+
+- multiple existing sections must be moved, merged, or assigned new roles;
+- slides, notes, or workplans must become connected report prose;
+- a supplied publication is being used as an architecture or writing reference;
+- feedback concerns flow, repetition, disconnected prose, or section order.
+
+## Choose working controls from observable complexity
 
 Form the current answer and its supporting arguments before drafting the body.
-For substantial reports, build an annotated outline with:
+Build an annotated working outline when at least one structural condition applies:
+
+- several reader questions depend on a deliberate sequence;
+- several source groups must be synthesized into a new argument;
+- distinct audiences require different reading routes or modules;
+- mandatory requirements must be mapped to report sections;
+- existing material needs structural reorganization rather than local editing.
+
+Use this working table:
 
 | Section | Reader question | Intended message | Evidence/exhibit | Gap or caveat |
 |---|---|---|---|---|
 
-Use this as a working artifact; deliver it separately only when requested or
-useful for an explicitly staged assignment. Do not create a mandatory approval
-pause. Revise the outline as evidence changes.
+Revise it as evidence changes. Deliver the outline separately only when requested
+or when the assignment is explicitly staged; do not create an approval pause.
 
-Organize the body around the questions and arguments needed for the decision,
-not the chronology of research. Where mandatory requirements exist, track
-requirement-to-section coverage without letting administrative material dominate
-the main argument.
+Maintain a working claim ledger when at least one evidence condition applies:
+
+- a consequential claim depends on an estimate, forecast, scenario, or sensitivity;
+- sources conflict or use different definitions, periods, or populations;
+- third-party case results are being transferred to the present context;
+- several sources must be reconciled to support one consequential claim;
+- an evidence error could materially change the decision or confidence level.
+
+Link each ledger entry to its source, evidence status, assumptions, and decision
+implication. Include the ledger in the report only when requested or needed for
+the reader to verify the conclusion.
+
+Provide a reading route only when distinct audience groups can omit or prioritize
+different modules. Do not add one merely because the report is long.
 
 ## Write for independent reading
 
-- Lead with the supported answer or current assessment. An executive summary
-  should contain the answer, strongest reasons, material impact if supported,
-  decisive caveats, and action or decision needed. Write it after the argument
-  stabilizes, then place it near the beginning.
-- Give each analytical section a central claim. Develop paragraphs through
-  finding, evidence, interpretation, and implication as appropriate; do not force
-  this sequence onto every paragraph or label each component mechanically.
-- Use conclusion-led analytical subheadings when evidence permits. Neutral
-  navigation headings such as Methods or Implementation Plan remain useful.
-- Explain why each finding matters and how it connects to the next argument.
+- Lead with the supported answer or current assessment. The summary function must
+  convey the answer, strongest reasons, supported impact, decisive caveats, and
+  action or decision needed. It may be an executive summary, an at-a-glance page,
+  or an introduction; do not require a heading named "Executive Summary."
+- Use a second, shorter summary layer only when different audience roles or a long
+  modular report make a single opening inadequate for time-limited readers.
+- Give each analytical section a central claim or reader question. Develop the
+  reasoning through finding, evidence, interpretation, and implication as the
+  content requires; do not label or mechanically repeat that sequence.
+- Use conclusion-led analytical headings when evidence supports them. Retain
+  neutral headings such as Methods or Implementation Plan where they aid navigation.
+- Explain why each finding matters and how it advances the next part of the case.
   Use connected prose for reasoning and lists for genuinely parallel content.
-- Keep analytical scaffolding out of finished prose. Repeated labels such as
-  **Analysis:**, **Implication:**, or **Recommendation:** are drafting aids, not
-  a substitute for transitions. Express evidence status within the sentence
-  (for example, "This suggests..." or "We propose...") where needed. Structured
-  labels remain useful in requested forms, tables, and operational checklists.
-- Open substantial sections with their purpose and connection to the preceding
-  argument when that relationship is not already clear. Connect proposed work
-  to the result it produces and how that result enables the next decision.
-- Scale detail to the reader. Define unfamiliar terms and abbreviations on first
-  use. Move extensive methods and supporting detail to appendices when that
-  improves the main narrative without hiding decisive limitations.
-- Do not apply a one-page-one-message slide rule. One report argument may need
-  several paragraphs and exhibits. Avoid marketing language, repetitive claims,
-  and unnecessary descriptions of the consulting team's credentials.
+- Keep analytical scaffolding out of finished prose. Labels such as **Analysis:**,
+  **Implication:**, and **Recommendation:** do not substitute for transitions.
+- Define unfamiliar terms and abbreviations when they first affect the argument.
+  Do not hide decisive limitations in an appendix.
+- Do not apply slide rules such as one page per message. Avoid marketing claims,
+  slogan density, repetitive conclusions, and unnecessary credential descriptions.
 
-For recommendations, explain the action, scope, reasons, trade-offs, prerequisites,
-and implementation implications. Include owners, timing, resources, milestones,
-and measures where the assignment and evidence support them. Label proposed
-owners or dates as proposed; do not imply stakeholder agreement.
+For recommendations, explain the action, scope, rationale, trade-offs,
+prerequisites, and implementation implications. Include owners, timing, resources,
+milestones, or measures only when the mandate calls for implementation detail and
+the evidence supports it. Label unconfirmed owners and dates as proposed.
 
 When evidence does not distinguish options, state the decision rule and the
-smallest evidence gap that would change the choice. Preserve the decision
-owner's authority and the mandate of an options-only or diagnostic assignment.
+smallest evidence gap that would change the choice. Preserve the decision owner's
+authority and the mandate of an options-only or diagnostic assignment.
 
-## Maintain evidence discipline
+## Maintain evidence and exhibit discipline
 
 - Distinguish observed facts, source-reported results, interpretations,
   hypotheses, assumptions, forecasts, targets, and recommendations.
-- Never invent data, sources, quotations, interviews, case studies, or completed
-  actions. A proposal's promised activity is not a result; a past forecast is not
-  an observed outcome merely because its target date has passed.
-- Attribute third-party case results to their source unless independently
-  verified. Explain relevance and limits before transferring a case's lesson
-  to the current problem. Do not assume the same impact will recur.
-- Preserve units, periods, populations, baselines, and definitions needed to
-  interpret numbers. For estimates, identify assumptions and methods; use
-  scenarios or sensitivity analysis when they materially affect the decision.
-- Place Markdown source links or clearly keyed source notes close to important
-  claims. Use actual URLs or accessible local file paths and page/section/line
-  locators as appropriate. Never invent links. Explain extraction limitations
-  when tables, diagrams, redactions, or missing text affect the analysis.
+- Never invent data, sources, quotations, interviews, cases, or completed actions.
+  A proposal's promised activity is not a result; a past forecast is not observed
+  merely because its target date has passed.
+- Attribute third-party results unless independently verified. Explain relevance
+  and transfer limits; do not assume the same effect will recur.
+- Preserve units, periods, populations, baselines, and definitions. For estimates,
+  identify assumptions and methods; use scenarios or sensitivity analysis when
+  they could materially change the decision.
+- Put source links or keyed source notes close to consequential claims. Use actual
+  URLs or accessible local paths and format-appropriate locators. Never invent a
+  link or conceal an extraction limitation.
 - Mark unresolved evidence explicitly, for example `[Evidence needed: ...]`.
-  Make useful progress with supported material and label the report preliminary
-  if missing evidence prevents a final conclusion.
+  Label the report preliminary if missing evidence prevents a final conclusion.
 
-For a complex report, maintain a working claim ledger linking each consequential
-claim to its source, evidence status, material assumptions, and decision
-implication. Include it in the output only if it helps verification or is requested.
+Read [Exhibits and evidence](references/exhibits-and-evidence.md) when the report
+contains several quantitative exhibits, scenarios, model outputs, complex tables,
+or an explicit request to design or review exhibits. An exhibit belongs in the
+body only when it makes a decision-relevant comparison, trend, relationship,
+process, or choice clearer than prose. Give it a claim-led title, interpret it
+nearby, and preserve enough metadata to verify it.
 
-## Integrate exhibits in Markdown
+Use Markdown tables for compact comparisons, options, milestones, and ownership.
+Split wide tables instead of filling cells with paragraphs. Mermaid may be used
+inside Markdown only when the target renderer supports it and the prose retains
+the key meaning if the diagram does not render.
 
-Choose a table or diagram only when it communicates evidence more clearly than
-prose. Use numbered exhibits with a descriptive title, necessary definitions,
-sources, and a nearby explanation of the decision-relevant takeaway.
+## Validate and deliver
 
-Use Markdown tables for comparisons, options, milestones, and ownership. Split
-wide tables rather than filling cells with long paragraphs. Mermaid may be used
-inside the `.md` when the target renderer supports it and the diagram adds value;
-keep the key meaning understandable from the prose if rendering is unavailable.
+Before delivering a draft or rewrite, check:
 
-Do not generate separate image, HTML, DOCX, PDF, PPTX, or spreadsheet deliverables
-under this skill. Do not add publishing or conversion steps. If the user later
-requests another format, handle that explicitly with the appropriate capability.
-
-## Review and deliver
-
-Draft incrementally for long assignments and incorporate available feedback.
-Before delivery, check:
-
-1. **Purpose and coverage:** The report answers the actual brief and covers
-   material requirements without unnecessary chapters.
-2. **Argument:** The summary matches the body; supporting reasons justify the
-   conclusion rather than merely list completed analyses.
+1. **Purpose and coverage:** It answers the brief and covers mandatory requirements.
+2. **Argument:** The opening answer and body support the same conclusion.
 3. **Evidence:** Consequential claims are supported, attributed, qualified, or
    marked as gaps; recommendations do not outrun the evidence.
-4. **Consistency:** Numbers, dates, option names, scope, and milestones agree
-   across prose, exhibits, and appendices. Flag unresolved source conflicts
-   instead of silently choosing a convenient version.
-5. **Decision usefulness:** Alternatives, risks, dependencies, and next actions
-   are clear to the extent required by the assignment.
-6. **Readability:** The document works without narration; sources and exhibits
-   are interpretable; headings, tables, and links are well-formed Markdown.
+4. **Consistency:** Numbers, dates, names, scope, assumptions, milestones, and
+   exhibit messages agree across the document.
+5. **Decision usefulness:** Alternatives, risks, dependencies, decision rules,
+   and next actions match the mandate and available evidence.
+6. **Readability:** The report works without narration; headings, prose, exhibits,
+   sources, tables, cross-references, and links are interpretable.
 
-Perform an editorial pass separately from file-integrity checks. Read the summary
-and headings as an argument, then read section openings and transitions in
-sequence. Look for repeated analytical labels, checklist-like paragraphs,
-duplicated conclusions, and detail that obscures the decision. Revise the prose
-and section placement, not just the formatting. A valid table of contents and
-working links do not establish narrative quality.
+Perform the editorial pass separately from file-integrity checks. Read the
+summary and headings as an argument, then read section openings and transitions
+in sequence. Fix repeated scaffolding, checklist prose, duplicated conclusions,
+and misplaced detail through reasoning and section placement, not formatting alone.
 
-Apply feedback to equivalent passages throughout the requested artifact, while
-preserving useful structured tables and appendices. After moving or merging
-sections, update numbering, contents, cross-references, citations, and summary.
-Treat editorial updates separately from evidence refreshes: changing the report
-date or wording does not mean its sources were newly verified.
+Apply feedback to equivalent passages throughout the requested artifact. After
+moving or merging sections, update numbering, contents, cross-references,
+citations, and the opening summary. Treat editorial updates separately from
+evidence refreshes: changing the wording or date does not mean sources were
+newly verified.
 
-Save the requested deliverable as UTF-8 Markdown in the user's specified path or
-a descriptive `.md` filename in the current workspace. Read back the saved file
-to check completeness and formatting. Return a clickable link and briefly note
-any material unresolved limitation. Avoid repeating the entire report in chat.
+For a new or newly rewritten report, save UTF-8 Markdown to the requested path or
+a descriptive `.md` filename in the current workspace. Read it back, return a
+clickable link, and note material unresolved limitations without repeating the
+entire report in chat. For Review mode, follow the delivery rules in the review
+rubric.
 
-## Work with adjacent skills
+## Work with adjacent capabilities
 
-This skill owns written synthesis and report editing. Use `consulting-solution`
-when a substantive problem needs framing or further analysis and that skill is
-available; do not require it for a straightforward report rewrite. Use
-`consulting-slide` only when slide content is also requested. Both reports and
-slides can draw from the same evidence-backed answer; neither is a compulsory
-intermediate deliverable for the other.
+This skill owns report synthesis, report architecture, and consulting-style
+review. Use `consulting-solution` when the underlying business problem still
+requires substantive framing or analysis; do not require it for a straightforward
+rewrite. Use `consulting-slide` for slide storyline or content and a presentation
+capability for an actual deck. Use the appropriate document, PDF, spreadsheet,
+presentation, image, media, or other inspection capability to access the source
+format without transferring ownership of the report judgment.
+
+When maintaining this skill rather than using it for report work, read
+[Trigger evaluations](references/trigger-evals.md) and validate changes against
+the documented positive, negative, overlap, and boundary cases.
