@@ -1,3 +1,5 @@
 interface:
   display_name: "Consulting Report"
-  short_description: "Create Markdown reports and review any report file"
+  short_description: "Consulting reports on explicit request only"
+policy:
+  allow_implicit_invocation: false

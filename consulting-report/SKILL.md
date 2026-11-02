@@ -1,12 +1,12 @@
 ---
 name: consulting-report
 description: >-
-  Draft, structure, rewrite, and review consulting-style analytical reports,
-  recommendation reports, executive memos, and project progress reports. Create
-  new report artifacts as Markdown (.md); review existing reports from any file
-  format. Use for evidence-backed, decision-ready written synthesis. Not for
-  generic file review, primary problem solving alone, slide planning, or creating
-  Word, PDF, or presentation deliverables.
+  Use only when the user explicitly requests a consulting-standard report or
+  explicitly invokes consulting-report. Draft, structure, rewrite, or review
+  reports within that explicit request. Do not activate for ordinary reports,
+  summaries, analysis, executive memos, progress updates, or file reviews merely
+  because consulting-style writing could help. New report artifacts default to
+  Markdown (.md); inspect existing reports in any format.
 ---
 
 # Consulting Report
@@ -20,6 +20,27 @@ constraints.
 
 Throughout this skill, **material** means capable of changing a conclusion,
 recommendation, required scope, risk, cost, timing, or level of confidence.
+
+## Activation condition
+
+Use this skill only when the user explicitly asks for a report to follow
+consulting standards or explicitly invokes `consulting-report`. Natural-language
+requests such as "viet report chuan consulting" ("viết report chuẩn consulting"),
+"write a consulting-standard report", or "rewrite this report in consulting
+style" satisfy this condition; the skill name or a slash command is not required.
+An explicit request to review a report against consulting standards also qualifies.
+
+An ordinary request to write, summarize, analyze, improve, or review a report,
+executive memo, board paper, progress update, or proposal does not qualify on its
+own. Do not infer consulting intent from the topic, audience, source format,
+complexity, or the potential benefit of this workflow. Handle those requests
+normally without applying this skill or imposing its Markdown artifact default.
+Do not ask the user to opt into consulting style merely to use this skill.
+Mentioning or editing this skill's files is maintenance, not a report request.
+
+Once activated, apply the modes below only within the explicitly requested scope.
+Continue revisions of the same report under an established consulting mandate,
+unless the user changes that mandate; do not carry it into unrelated tasks.
 
 ## Resolve the mode and artifact contract
 
@@ -44,8 +65,8 @@ do not reject a report because of its extension. Use the available file-specific
 inspection capability, including visual inspection where layout carries meaning.
 If a file is encrypted, damaged, inaccessible, or only partly extractable, inspect
 what is available and state the limitation instead of reconstructing missing
-content. The report-review purpose, not the extension, determines whether this
-skill applies; generic code, data, or file review belongs elsewhere.
+content. Once the activation condition is met, the report-review purpose, not the
+extension, determines how to inspect the report; generic code, data, or file review belongs elsewhere.
 
 A newly created report artifact under this skill is UTF-8 Markdown (`.md`). A
 rewrite into a new report artifact is also `.md`. Review findings are returned in
