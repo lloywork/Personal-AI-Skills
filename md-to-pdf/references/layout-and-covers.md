@@ -2,7 +2,7 @@
 
 Choose geometry from the use case and source. A long prose book and a dense reference atlas need not share a page size or line length. The example template uses A4 and asymmetric binding margins as an editable starting point. Single-sided left binding is not the same as mirrored inside/outside margins for duplex printing. The bundled renderer supports single-sided margins only; duplex adaptations must be explicit and checked on odd/even pages.
 
-Typography must support the manuscript's actual code points, including Vietnamese combining marks. A requested family needs the required regular, bold, italic, and bold-italic faces, supplied by explicit files when reproducibility matters. The helper checks configured font file character coverage and runtime loading, while PDF audit lists actual embedded fonts. A font-family declaration or one font name in a PDF does not prove absence of fallback. Do not distribute proprietary font files without the right to do so.
+Typography must support the manuscript's actual code points, including Vietnamese combining marks. Always use Google Sans for all generated text, including code and page numbers. Supply the regular, bold, italic, and bold-italic faces actually required, using explicit Google Sans files. If a required face or character is unavailable, stop and report it instead of substituting another family. Original lettering embedded in source images remains unchanged. The helper checks configured font file character coverage and runtime loading, while PDF audit lists actual embedded fonts. A font-family declaration or one font name in a PDF does not prove absence of fallback. Do not distribute proprietary font files without the right to do so.
 
 ## Cover policy
 

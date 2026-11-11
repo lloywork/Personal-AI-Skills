@@ -3,7 +3,7 @@
   "language": "vi",
   "page": {"width_mm": 210, "height_mm": 297},
   "margins_mm": {"top": 22, "right": 25, "bottom": 23, "left": 35},
-  "font_family": "serif",
+  "font_family": "Google Sans",
   "font_size_pt": 11,
   "line_height": 1.48,
   "fonts": [],

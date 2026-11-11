@@ -22,7 +22,7 @@ SKILL = Path(__file__).resolve().parent.parent
 DEFAULTS = {
     "title": "", "language": "en", "page": {"width_mm": 210, "height_mm": 297},
     "margins_mm": {"top": 22, "right": 25, "bottom": 23, "left": 35},
-    "font_family": "serif", "font_size_pt": 11, "line_height": 1.48,
+    "font_family": "Google Sans", "font_size_pt": 11, "line_height": 1.48,
     "fonts": [], "chapter_break_level": 1, "toc_page_numbers": False,
     "toc_heading": "Contents", "cover": {"policy": "none"},
     "image_rules": [], "max_passes": 6,
@@ -115,6 +115,8 @@ def read_config(path):
         raise ValueError("chapter_break_level must be 0 through 6")
     if not isinstance(config["font_family"], str) or any(c in config["font_family"] for c in "{};\n\r\\\""):
         raise ValueError("Invalid font family")
+    if config["font_family"] != "Google Sans":
+        raise ValueError("font_family must be Google Sans")
     for font in config["fonts"]:
         if set(font) - {"path", "style", "weight"}:
             raise ValueError("Unknown font configuration fields")
@@ -239,7 +241,7 @@ def image_paths(soup):
 
 def font_coverage(config, text):
     if not config["fonts"]:
-        return {"verified": False, "reason": "System generic font: glyph coverage and fallback require PDF/visual review"}
+        return {"verified": False, "reason": "Google Sans files not supplied; preparation only, rendering is blocked"}
     require("fontTools")
     from fontTools.ttLib import TTFont
     needed = {ord(c) for c in text if not c.isspace() and unicodedata.category(c)[0] != "C"}
@@ -259,12 +261,9 @@ def css_for(config, cover_height):
     w, h = page["width_mm"], page["height_mm"]
     family = config["font_family"]
     css = (SKILL / "templates" / "book.css").read_text(encoding="utf-8")
-    css += f'\n@page {{ size:{w}mm {h}mm; margin:{m["top"]}mm {m["right"]}mm {m["bottom"]}mm {m["left"]}mm; @bottom-center {{ content:counter(page); font-size:9pt; }} }}'
+    css += f'\n@page {{ size:{w}mm {h}mm; margin:{m["top"]}mm {m["right"]}mm {m["bottom"]}mm {m["left"]}mm; font-family:"{family}"; @bottom-center {{ content:counter(page); font-size:9pt; }} }}'
     css += f'\n@page cover {{ size:{w}mm {cover_height}mm; margin:0; @bottom-center {{ content:none; }} }}'
     css += f'\nbody {{ font-family:"{family}"; font-size:{config["font_size_pt"]}pt; line-height:{config["line_height"]}; }}'
-    # Generic family keywords must not be quoted into nonexistent named families.
-    if family in ("serif", "sans-serif", "monospace", "system-ui"):
-        css += f'\nbody {{ font-family:{family}; }}'
     for font in config["fonts"]:
         css += f'\n@font-face {{ font-family:"{family}"; src:url("{Path(font["path"]).as_uri()}"); font-style:{font["style"]}; font-weight:{font["weight"]}; }}'
     level = config["chapter_break_level"]
@@ -482,11 +481,13 @@ def pdf_warnings():
 
 
 def render(html_path, manifest_path, output, browser_path=None):
+    manifest = load_json(manifest_path)
+    if manifest["config"]["font_family"] != "Google Sans" or not manifest["config"]["fonts"]:
+        raise ValueError("Rendering requires Google Sans font files in config.fonts; no font substitution is allowed")
     require("playwright")
     require("pypdf")
     from playwright.sync_api import sync_playwright
     from pypdf import PdfReader
-    manifest = load_json(manifest_path)
     verify_hashes(manifest)
     html_path, output = Path(html_path).resolve(), Path(output).resolve()
     receipt_path = output.with_suffix(output.suffix + ".render.json")

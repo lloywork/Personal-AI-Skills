@@ -114,6 +114,16 @@ class BookTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.prepare("# Book", config)
 
+    def test_other_font_family_rejected(self):
+        with self.assertRaisesRegex(ValueError, "must be Google Sans"):
+            self.prepare("# Book", {"font_family": "serif"})
+
+    def test_render_without_google_sans_files_rejected(self):
+        self.prepare("# Book")
+        with self.assertRaisesRegex(ValueError, "requires Google Sans font files"):
+            book.render(self.root / "work" / "book.html", self.root / "work" / "manifest.json", self.root / "candidate.pdf")
+        self.assertFalse((self.root / "candidate.pdf").exists())
+
     def test_portable_resource_lookup(self):
         copy = self.root / "relocated skill"
         shutil.copytree(SKILL / "templates", copy / "templates")
@@ -139,11 +149,14 @@ class BookTests(unittest.TestCase):
         manifest = book.load_json(self.root / "work" / "manifest.json")
         self.assertIn("A complete note.", manifest["text"])
 
-    @unittest.skipUnless(os.environ.get("BOOK_PDF_TEST_BROWSER"), "Set BOOK_PDF_TEST_BROWSER for real render smoke test")
+    @unittest.skipUnless(os.environ.get("BOOK_PDF_TEST_BROWSER") and os.environ.get("BOOK_PDF_TEST_FONTS"), "Set BOOK_PDF_TEST_BROWSER and BOOK_PDF_TEST_FONTS for real render smoke test")
     def test_real_render_audit_and_page_images(self):
+        fonts = json.loads(os.environ["BOOK_PDF_TEST_FONTS"])
+        for font in fonts:
+            font["path"] = os.path.relpath(Path(font["path"]).resolve(), self.root)
         from PIL import Image
         Image.new("RGB", (120, 180), "navy").save(self.root / "cover.png")
-        self.prepare("# Contents\n\n[[#Chapter One|Read chapter]]\n\n# Chapter One\n\nPortable book example with **bold** and *italic*.\n\n| Item | Value |\n| --- | --- |\n| Test | 12 |\n\n![Figure](cover.png)\n", {"toc_page_numbers": True, "cover": {"policy": "crop", "image": "cover.png"}})
+        self.prepare("# Contents\n\n[[#Chapter One|Read chapter]]\n\n# Chapter One\n\nPortable book example with **bold** and *italic*.\n\n| Item | Value |\n| --- | --- |\n| Test | 12 |\n\n![Figure](cover.png)\n", {"fonts": fonts, "toc_page_numbers": True, "cover": {"policy": "crop", "image": "cover.png"}})
         manifest = self.root / "work" / "manifest.json"
         output = self.root / "candidate.pdf"
         result = book.render(self.root / "work" / "book.html", manifest, output, os.environ["BOOK_PDF_TEST_BROWSER"])

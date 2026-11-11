@@ -7,9 +7,9 @@ The configuration is JSON. Unknown top-level fields are rejected. Start with `te
 | `title`, `language` | PDF HTML title and HTML language tag; does not translate content |
 | `page.width_mm`, `page.height_mm` | Positive physical body page dimensions |
 | `margins_mm.top/right/bottom/left` | Nonnegative, single-sided content margins |
-| `font_family` | Requested family; generic `serif` default needs fallback/visual review |
+| `font_family` | Must be `Google Sans`; other family values are rejected |
 | `font_size_pt`, `line_height` | Positive text size and unitless leading |
-| `fonts` | Explicit files, style, and weight; empty means system-font rendering is not reproducible across machines |
+| `fonts` | Explicit Google Sans files, style, and weight; required before rendering |
 | `chapter_break_level` | Heading rank that starts new pages, 1 by default; 0 disables |
 | `toc_page_numbers`, `toc_heading` | Add generated physical page numbers to existing links under a unique contents heading |
 | `cover` | Explicit policy and optional image, described below |
@@ -20,7 +20,7 @@ Example overrides to merge manually into the template:
 
 ```json
 {
-  "font_family": "Chosen Book Font",
+  "font_family": "Google Sans",
   "fonts": [
     {"path": "fonts/Regular.ttf", "style": "normal", "weight": 400},
     {"path": "fonts/Bold.ttf", "style": "normal", "weight": 700},
@@ -39,7 +39,7 @@ Example overrides to merge manually into the template:
 }
 ```
 
-These filenames and image sizes illustrate configuration shape, not required resources or universal recommendations. Supply font faces actually needed by source emphasis and headings; do not rely on synthetic bold/italic for a requested reproducible family. If the request specifies a font, leave `fonts` empty only when its verified runtime availability and fallback behavior are deliberately accepted. The helper checks each supplied font's coverage conservatively against the manuscript; mixed-script fallback needs a reviewed adaptation.
+These filenames and image sizes illustrate configuration shape, not required resources or universal recommendations. Supply font faces actually needed by source emphasis and headings; do not rely on synthetic bold/italic for a requested reproducible family. The template leaves `fonts` empty because no font is bundled. Supply actual Google Sans files before rendering; an empty list blocks rendering. Verify their family identity rather than relabeling another font as Google Sans. The helper checks each supplied font's coverage conservatively against the manuscript; unsupported characters must be reported, not silently rendered using another family.
 
 Cover policies are `none`, `contain`, `crop`, or `image-aspect`. Every non-`none` policy needs `image`. `consume_first_image` defaults to false and only moves a matching first standalone source image when true. The helper uses physical PDF numbering throughout. It does not implement Roman front matter, mirrored gutters, chapter-running headers, automatic indexes, or press marks.
 
