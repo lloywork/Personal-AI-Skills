@@ -1,0 +1,16 @@
+{
+  "title": "Book title",
+  "language": "vi",
+  "page": {"width_mm": 210, "height_mm": 297},
+  "margins_mm": {"top": 22, "right": 25, "bottom": 23, "left": 35},
+  "font_family": "serif",
+  "font_size_pt": 11,
+  "line_height": 1.48,
+  "fonts": [],
+  "chapter_break_level": 1,
+  "toc_page_numbers": false,
+  "toc_heading": "Mục lục",
+  "cover": {"policy": "none"},
+  "image_rules": [],
+  "max_passes": 6
+}
