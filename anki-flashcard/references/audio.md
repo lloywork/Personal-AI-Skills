@@ -1,6 +1,6 @@
 # American English Audio
 
-Use Microsoft Jenny (`en-US-JennyNeural`) via Edge TTS by default. Apply a different American English voice consistently if requested. Send TTS only the English word, phrase, or example sentence to be spoken. Exclude the Vietnamese translation and surrounding source text.
+Use Microsoft Jenny (`en-US-JennyNeural`) via Edge TTS for the headword and every English example in a new batch. Use a different American English voice only if the user explicitly requests it, and apply that voice consistently throughout the batch. Send TTS only the English word, phrase, or example sentence to be spoken. Exclude the Vietnamese translation and surrounding source text.
 
 When updating an example that already has audio, generate an MP3 of the new sentence. If audio generation fails, keep the old sentence and audio together until a replacement is ready or the user permits removing the old audio. For new notes, if retries fail and audio is optional, save the text and report which files are missing.
 
